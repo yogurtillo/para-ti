@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* pantalla inicio */
+
+#inicio{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+button{
+padding:16px 40px;
+font-size:22px;
+border:none;
+border-radius:40px;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* mensaje */
+
+#mensaje{
+display:none;
+max-width:700px;
+margin:auto;
+margin-top:60px;
+background:rgba(0,0,0,0.35);
+padding:40px;
+border-radius:20px;
+}
+
+/* foto */
+
+.foto{
+margin-top:30px;
+opacity:0;
+transform:scale(0.8);
+transition:1.5s;
+}
+
+.foto img{
+width:85%;
+max-width:420px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+
+.texto-foto{
+margin-top:15px;
+font-size:18px;
+font-style:italic;
+}
+
+/* corazones */
+
+.corazon{
+position:absolute;
+color:#ff2e63;
+font-size:25px;
+animation:flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+0%{transform:translateY(100vh);opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="inicio">
+<h1>💌 Tengo algo especial para ti</h1>
+<button onclick="abrirMensaje()">Abrir</button>
+</div>
+
+<div id="mensaje">
+
+<h1>🌸 Feliz Día de la Mujer 🌸</h1>
+
+<p id="texto"></p>
+
+<div class="foto" id="foto">
+
+<img src="foto.jpg">
+
+<p class="texto-foto">
+💜 ¿Recuerdas esta foto?<br>
+Fue la primera foto que nos tomamos juntos.
+</p>
+
+</div>
+
+</div>
+
+<!-- MUSICA -->
+
+<audio id="musica" loop>
+<source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function abrirMensaje(){
+
+document.getElementById("inicio").style.display="none";
+document.getElementById("mensaje").style.display="block";
+
+/* iniciar musica */
+document.getElementById("musica").play();
+
+escribirTexto();
+}
+
+const mensaje = `
+Hoy quería dedicarte estas palabras para recordarte lo especial que eres.
+Siempre admiré tu forma de ser, tu fuerza y el amor tan grande que tienes en tu corazón.
+
+También admiro profundamente la madre que eres,
+porque tu hijo tiene a una mujer increíble a su lado.
+
+Aunque la vida cambió muchas cosas,
+hay sentimientos que siguen viviendo en silencio dentro de mí.
+
+Hoy no solo celebro a una gran mujer,
+también celebro a alguien que siempre será muy importante en mi vida.
+
+💜 Feliz Día de la Mujer…
+a una mujer que siempre tendrá un lugar especial en mi corazón.
+`;
+
+let i=0;
+
+function escribirTexto(){
+
+if(i < mensaje.length){
+
+document.getElementById("texto").innerHTML += mensaje.charAt(i);
+
+i++;
+
+setTimeout(escribirTexto,40);
+
+}else{
+
+mostrarFoto();
+
+}
+
+}
+
+function mostrarFoto(){
+
+const f=document.getElementById("foto");
+
+f.style.opacity=1;
+
+f.style.transform="scale(1)";
+
+}
+
+/* corazones */
+
+function crearCorazon(){
+
+const c=document.createElement("div");
+
+c.className="corazon";
+
+c.innerHTML="❤";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.fontSize=(Math.random()*20+20)+"px";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+
+c.remove();
+
+},6000);
+
+}
+
+setInterval(crearCorazon,300);
+
+</script>
+
+</body>
+</html>
